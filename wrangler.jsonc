@@ -1,0 +1,17 @@
+// Oppsett for Cloudflare Workers. Cloudflare bygger nettstedet fra GitHub med
+// «npm run build» og publiserer mappen _site/ med «npx wrangler deploy».
+// Dokumentasjon: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Må være likt navnet på Workeren i Cloudflare, ellers feiler byggingen.
+  "name": "sydnes-no",
+  "compatibility_date": "2026-12-18",
+  // Ingen «main»: nettstedet er rent statisk og trenger ikke Worker-kode.
+  "assets": {
+    "directory": "./_site",
+    // Ukjente adresser får innholdet i _site/404.html med status 404.
+    "not_found_handling": "404-page"
+  },
+  // Hver gren og pull request får en egen forhåndsvisning på workers.dev.
+  "preview_urls": true
+}
