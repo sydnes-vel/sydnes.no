@@ -1,0 +1,216 @@
+/*
+  Stilark for sydnes.no.
+  Mobil først: grunnstilen gjelder små skjermer, @media-reglene nederst gjelder større.
+  Farger og mål er samlet som egendefinerte egenskaper (variabler) i :root.
+  Alle tekstfarger har kontrast på minst 4,5:1 mot bakgrunnen (WCAG 2.1 AA).
+*/
+
+:root {
+  /* Farger */
+  --farge-tekst: #1c2429;         /* mot hvit: 15,7:1 */
+  --farge-tekst-dempet: #4a5560;  /* mot hvit: 7,6:1 */
+  --farge-bakgrunn: #ffffff;
+  --farge-lenke: #0b5a87;         /* mot hvit: 7,4:1, mot --farge-flate: 6,6:1 */
+  --farge-lenke-besokt: #5b3a87;  /* mot hvit: 8,7:1, mot --farge-flate: 7,7:1 */
+  --farge-sjo: #10344d;           /* bakgrunn i toppteksten, hvit tekst: 12,9:1 */
+  --farge-sjo-tekst: #ffffff;
+  --farge-flate: #eef2f4;         /* bakgrunn i bunnteksten, --farge-tekst: 13,9:1 */
+  --farge-strek: #c9d3d9;
+
+  /* Skrift: systemfonter, ingen eksterne fonter */
+  --skrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --skrift-storrelse: 1.0625rem;
+  --linjehoyde: 1.6;
+
+  /* Mål */
+  --bredde-maks: 72rem;
+  --bredde-tekst: 42rem;
+  --luft: 1rem;
+  --luft-stor: 2rem;
+  --radius: 0.25rem;
+}
+
+/* Grunnlag */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--skrift);
+  font-size: var(--skrift-storrelse);
+  line-height: var(--linjehoyde);
+  color: var(--farge-tekst);
+  background: var(--farge-bakgrunn);
+}
+
+main {
+  flex: 1;
+  padding-block: var(--luft-stor);
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin-block: 1.5em 0.5em;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol {
+  max-width: var(--bredde-tekst);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--farge-lenke);
+  text-underline-offset: 0.15em;
+}
+
+a:visited {
+  color: var(--farge-lenke-besokt);
+}
+
+a:hover {
+  text-decoration-thickness: 0.125em;
+}
+
+/* Synlig fokus for tastaturbrukere, i samme farge som teksten rundt */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ingress {
+  font-size: 1.25rem;
+  color: var(--farge-tekst-dempet);
+}
+
+/* Innholdsramme med luft på sidene */
+.ramme {
+  width: 100%;
+  max-width: var(--bredde-maks);
+  margin-inline: auto;
+  padding-inline: var(--luft);
+}
+
+/* Lenke for å hoppe til innholdet: skjult til den får fokus */
+.hopp-til-innhold {
+  position: absolute;
+  left: var(--luft);
+  top: -10rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--farge-bakgrunn);
+  color: var(--farge-lenke);
+  border-radius: var(--radius);
+}
+
+.hopp-til-innhold:focus {
+  top: var(--luft);
+}
+
+/* Topptekst og hovedmeny */
+.topptekst {
+  background: var(--farge-sjo);
+  color: var(--farge-sjo-tekst);
+}
+
+.topptekst a,
+.topptekst a:visited {
+  color: var(--farge-sjo-tekst);
+}
+
+.topptekst__innhold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--luft-stor);
+  padding-block: var(--luft);
+}
+
+.logo {
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hovedmeny ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hovedmeny a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+.hovedmeny a:hover,
+.hovedmeny a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.125em;
+}
+
+/* Bunntekst */
+.bunntekst {
+  background: var(--farge-flate);
+  border-top: 1px solid var(--farge-strek);
+  padding-block: var(--luft-stor);
+  font-size: 0.9375rem;
+}
+
+.bunntekst p {
+  margin-block: 0 0.5rem;
+}
+
+/* Større skjermer */
+@media (min-width: 48rem) {
+  :root {
+    --skrift-storrelse: 1.125rem;
+    --luft: 1.5rem;
+    --luft-stor: 3rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
