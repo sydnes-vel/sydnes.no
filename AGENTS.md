@@ -8,9 +8,9 @@ Les hele filen før du gjør endringer. Hvis noe her er uklart eller i strid med
 - **Eier:** Sydnes vel (tidligere Sydnes og Nøstet Velforening), org.nr. 994 444 816, Ivar Aasens gate 1, 5007 Bergen. Stiftet 1. februar 1980.
 - **Formål (fra Brønnøysundregistrene):** «Velforeningens formål er å fremme medlemmenes felles interesse i området og virke for stedets sosiale og fysiske miljø, og beboernes trivsel og sikkerhet.»
 - **Område:** Sydnes, Nøstet og Dokken i Bergen.
-- **Hovedadresse:** https://www.sydnes.no (sydnes.no uten www videresendes hit hos Webhuset).
-- **Repo:** GitHub-organisasjonen til Sydnes vel, repo `sydnes.no` (offentlig).
-- **Hosting:** Cloudflare Pages (gratisplan). **Redigering:** Sveltia CMS på /admin/.
+- **Hovedadresse:** https://www.sydnes.no (sydnes.no videresendes hit med en Redirect Rule i Cloudflare).
+- **Repo:** `sydnes-vel/sydnes.no` på GitHub (offentlig).
+- **Hosting:** Cloudflare Workers med statiske filer (Workers Static Assets), gratisplan. Workeren heter `sydnes-no` og bygges av Cloudflare fra GitHub. **Redigering:** Sveltia CMS på /admin/.
 - **Plandokument:** «Sydnes vel – nytt nettsted med Sveltia og Cloudflare Pages». Det er fasit for struktur, innholdstyper, kategorier og faser.
 - **Brukere:** frivillige uten teknisk bakgrunn. Alt må være enkelt å forstå og enkelt å overta for nye frivillige.
 
@@ -32,13 +32,20 @@ Les hele filen før du gjør endringer. Hvis noe her er uklart eller i strid med
 Sjekk alltid gjeldende dokumentasjon før du skriver kode. Versjonene endrer seg.
 
 - **Eleventy (11ty)**, nyeste stabile versjon, som statisk generator. Maler i Nunjucks eller WebC, innhold i Markdown med front matter (YAML).
-- **Node.js LTS**, låst i `.nvmrc` og i `package.json` (`engines`). Sett samme versjon som `NODE_VERSION` i Cloudflare Pages (beskriv det i pull requesten).
+- **Node.js LTS**, låst i `.nvmrc` og i `package.json` (`engines`). Sjekk i dokumentasjonen for Workers Builds hvordan Node-versjonen velges, og beskriv i pull requesten om et menneske må sette en miljøvariabel i Cloudflare.
 - **Ingen frontend-rammeverk.** Semantisk HTML, CSS med egendefinerte egenskaper (custom properties), og litt vanilla JavaScript som progressiv forbedring. Alt skal fungere uten JavaScript, unntatt /admin/.
 - **Pagefind** for søk, generert ved bygging.
 - **Bilder:** `@11ty/eleventy-img` for responsive bilder (AVIF/WebP + fallback), med `width` og `height` satt.
 - **Skrift:** systemfonter, eller selvhostede fonter. Ingen fonter fra Google Fonts eller andre CDN-er.
 - **Sveltia CMS:** lastes fra `https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js` uten versjonsnummer, slik dokumentasjonen anbefaler. Følg https://sveltiacms.app/docs.
-- **Cloudflare Pages:** byggekommando `npm run build`, utdata-mappe `_site`. `_headers` og `_redirects` legges i `src/` og kopieres til `_site`.
+- **Cloudflare Workers Static Assets:** Cloudflare bygger med `npm run build` og publiserer med `npx wrangler deploy`. Lag `wrangler.jsonc` i roten av repoet med:
+  - `name: "sydnes-no"` (må være likt navnet på Workeren i Cloudflare, ellers feiler byggingen)
+  - `compatibility_date` satt til datoen filen lages
+  - `assets.directory: "./_site"` og `assets.not_found_handling: "404-page"`
+  - ingen `main`: nettstedet er rent statisk og trenger ikke Worker-kode
+  - `preview_urls: true`, slik at hver pull request får en forhåndsvisning
+  
+  `wrangler` legges inn som `devDependency`. `_headers` og `_redirects` legges i `src/` og kopieres til `_site`. Følg https://developers.cloudflare.com/workers/static-assets/ og sjekk at begge filene støttes slik de brukes.
 
 ## 4. Mappestruktur
 
@@ -48,6 +55,7 @@ Sjekk alltid gjeldende dokumentasjon før du skriver kode. Versjonene endrer seg
 ├── README.md                    # for mennesker: oppsett, drift, hvem som eier hva
 ├── .nvmrc
 ├── package.json
+├── wrangler.jsonc               # Cloudflare Workers-oppsett
 ├── eleventy.config.js
 ├── .github/
 │   ├── workflows/
@@ -128,7 +136,7 @@ Om oss, Bli medlem, Kontakt, Personvern: `tittel`*, `ingress`, brødtekst. Oppre
 
 - Slugs: små bokstaver, bindestrek, æ → ae, ø → o, å → a. Sett tilsvarende slug-innstillinger i Sveltia.
 - **Filtrering** på Hva skjer og Arkiv: lag statiske sider per kategori og emneknagg (f.eks. `/hva-skjer/emne/korttidsutleie/`), slik at alt fungerer uten JavaScript. Legg deretter på et JavaScript-filter som leser en JSON-indeks laget ved bygging og oppdaterer URL-parametre (`?kategori=…&emne=…&ar=…`), slik at filtrerte visninger kan deles som lenker.
-- **Arrangementer:** kommende øverst (sortert stigende), så tidligere (synkende). «Kommende» avgjøres ved bygging i tidssone Europe/Oslo. Sett opp en daglig ny bygging (Cloudflare Pages deploy hook kalt fra en planlagt GitHub Action) slik at listen holder seg oppdatert.
+- **Arrangementer:** kommende øverst (sortert stigende), så tidligere (synkende). «Kommende» avgjøres ved bygging i tidssone Europe/Oslo. Sett opp en daglig ny bygging (en deploy hook på Workeren, kalt fra en planlagt GitHub Action med hook-adressen lagret som GitHub-secret) slik at listen holder seg oppdatert.
 - **Datoformat:** «17. desember 2026», klokkeslett «18:00».
 
 ## 7. Krav fra Google for Nonprofits (må være oppfylt før lansering)
@@ -182,7 +190,7 @@ Lag `.github/workflows/backup.yml` som kjører hver natt og lagrer en komplett k
 3. Gjør endringen i små, forståelige commits med norske commit-meldinger.
 4. Kjør bygget og sjekkene lokalt.
 5. Åpne en pull request med malen: *Hva*, *Hvorfor*, *Slik er det testet*, *Skjermbilder* (mobil og PC), *Manuelle steg for mennesker* (DNS, secrets, Cloudflare-innstillinger), *Sjekkliste* (punkt 7 og 8).
-6. Lim inn lenken til forhåndsvisningen fra Cloudflare Pages når den er klar.
+6. Lim inn lenken til forhåndsvisningen fra Cloudflare når den er klar.
 7. Vent på godkjenning. Rett opp etter tilbakemelding i samme gren.
 
 ## 13. Faser
