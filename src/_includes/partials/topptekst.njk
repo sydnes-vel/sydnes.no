@@ -1,0 +1,12 @@
+<header class="topptekst">
+  <div class="ramme topptekst__innhold">
+    <a class="logo" href="/">{{ site.tittel }}</a>
+    <nav class="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        {%- for punkt in site.meny %}
+        <li><a href="{{ punkt.url }}"{% if punkt.url == page.url %} aria-current="page"{% endif %}>{{ punkt.tekst }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

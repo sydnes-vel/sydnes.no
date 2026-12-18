@@ -1,0 +1,54 @@
+# Fasit for kategorier og emneknagger. Brukes av nettstedet, av CMS-et
+# (src/admin/config.yml) og av sjekken scripts/sjekk-taksonomi.js.
+# slug: små bokstaver og bindestrek, æ → ae, ø → o, å → a.
+# Endrer du noe her, må du endre det samme i src/admin/config.yml.
+
+kategorier:
+  - slug: arrangement
+    navn: Arrangement
+  - slug: byutvikling-og-plan
+    navn: Byutvikling og plan
+  - slug: bomiljo
+    navn: Bomiljø
+  - slug: kulturarv
+    navn: Kulturarv
+  - slug: dugnad
+    navn: Dugnad
+  - slug: horing
+    navn: Høring
+  - slug: foreningen
+    navn: Foreningen
+
+emneknagger:
+  # Steder
+  - slug: sydnes
+    navn: Sydnes
+    gruppe: sted
+  - slug: nostet
+    navn: Nøstet
+    gruppe: sted
+  - slug: dokken
+    navn: Dokken
+    gruppe: sted
+  - slug: dokkeplassen
+    navn: Dokkeplassen
+    gruppe: sted
+  - slug: sydnes-sjobad
+    navn: Sydnes Sjøbad
+    gruppe: sted
+  - slug: johanneskirken
+    navn: Johanneskirken
+    gruppe: sted
+  # Saker
+  - slug: korttidsutleie
+    navn: Korttidsutleie
+    gruppe: sak
+  - slug: hf-bygget
+    navn: HF-bygget
+    gruppe: sak
+  - slug: engenhuset
+    navn: Engenhuset
+    gruppe: sak
+  - slug: brakkeskolen
+    navn: Brakkeskolen
+    gruppe: sak

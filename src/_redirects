@@ -1,0 +1,9 @@
+# Videresendinger for sydnes.no (Cloudflare Workers Static Assets).
+# Dokumentasjon: https://developers.cloudflare.com/workers/static-assets/redirects/
+#
+# Én videresending per linje: <gammel adresse> <ny adresse> <statuskode>
+# Bruk 301 for varige flyttinger av gammelt innhold, for eksempel:
+#   /gammel-side.html /om-oss/ 301
+# Øverste linje som passer, blir brukt.
+#
+# /hf-bygget.html skal fortsatt virke på samme adresse (AGENTS.md punkt 2.8).

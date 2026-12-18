@@ -1,0 +1,18 @@
+# Sikkerhetsheadere for sydnes.no (Cloudflare Workers Static Assets).
+# Dokumentasjon: https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Slik virker filen:
+# - Første linje i en blokk er en adresse eller et mønster (* betyr «alt»),
+#   de innrykkede linjene under er headere for de adressene.
+# - Treffer en adresse flere blokker, får den headerne fra alle. Samme header to
+#   ganger blir slått sammen med komma. For å bytte ut en header for en mer
+#   spesifikk adresse: fjern den først med «! Navn» (med mellomrom), og sett den
+#   så på nytt. Det trengs for /admin/ (Sveltia CMS, fase 2) og trolig for
+#   /hf-bygget.html (fase 3).
+# - Maks 100 regler og 2 000 tegn per linje.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()

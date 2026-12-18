@@ -1,0 +1,10 @@
+{#- Kravet fra Google for Nonprofits (AGENTS.md punkt 7): denne linjen skal stå
+    som vanlig tekst i HTML-en på alle sider, akkurat slik:
+    «Sydnes vel (tidligere Sydnes og Nøstet Velforening) · Org.nr. 994 444 816 · post@sydnes.no»
+    Verdiene hentes fra src/_data/innstillinger.yml. -#}
+<footer class="bunntekst">
+  <div class="ramme">
+    <p class="bunntekst__org">{{ innstillinger.navn }} (tidligere {{ innstillinger.tidligere_navn }}) · Org.nr. {{ innstillinger.org_nr }} · <a href="mailto:{{ innstillinger.epost }}">{{ innstillinger.epost }}</a></p>
+    <p>{{ innstillinger.adresse }}</p>
+  </div>
+</footer>

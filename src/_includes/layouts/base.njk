@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.sprak }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if tittel %}{{ tittel }} – {% endif %}{{ site.tittel }}</title>
+    <meta name="description" content="{{ beskrivelse or ingress or site.beskrivelse }}">
+    {%- if ikke_indekser %}
+    <meta name="robots" content="noindex">
+    {%- else %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {%- endif %}
+    <link rel="stylesheet" href="/assets/css/stil.css">
+  </head>
+  <body>
+    <a class="hopp-til-innhold" href="#innhold">Hopp til innholdet</a>
+    {% include "partials/topptekst.njk" %}
+    <main id="innhold" tabindex="-1">
+      {{ content | safe }}
+    </main>
+    {% include "partials/bunntekst.njk" %}
+  </body>
+</html>
