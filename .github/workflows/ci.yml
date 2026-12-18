@@ -1,0 +1,62 @@
+# Bygger nettstedet og kjører de automatiske sjekkene (AGENTS.md punkt 9).
+# Kjører på hver pull request, og på main (der CMS-et lagrer endringer).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bygg-og-sjekk:
+    name: Bygg og sjekk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Sett opp Node.js (versjon fra .nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer avhengigheter
+        run: npm ci
+
+      - name: Bygg nettstedet
+        id: bygg
+        run: npm run build
+
+      # Sjekkene under kjører alle sammen når bygget lyktes, også om én av dem
+      # feiler, slik at du ser alle feilene på én gang.
+
+      - name: Valider HTML
+        if: ${{ !cancelled() && steps.bygg.outcome == 'success' }}
+        run: npm run sjekk:html
+
+      - name: Sjekk interne lenker
+        if: ${{ !cancelled() && steps.bygg.outcome == 'success' }}
+        run: npm run sjekk:lenker
+
+      - name: Sjekk at bare @sydnes.no-adresser brukes
+        if: ${{ !cancelled() && steps.bygg.outcome == 'success' }}
+        run: npm run sjekk:epost
+
+      - name: Sjekk kategorier og emneknagger
+        if: ${{ !cancelled() && steps.bygg.outcome == 'success' }}
+        run: npm run sjekk:taksonomi
+
+      - name: Sjekk at hf-bygget.html finnes
+        if: ${{ !cancelled() && steps.bygg.outcome == 'success' }}
+        run: npm run sjekk:hf-bygget
