@@ -1,0 +1,11 @@
+# Avhengigheter og bygget nettsted (lages på nytt med «npm ci» og «npm run build»)
+node_modules/
+_site/
+
+# Lokale filer fra Wrangler
+.wrangler/
+.dev.vars*
+
+# Systemfiler
+.DS_Store
+Thumbs.db

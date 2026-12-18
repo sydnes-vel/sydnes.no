@@ -1,0 +1,27 @@
+{
+  "name": "sydnes.no",
+  "version": "1.0.0",
+  "description": "Nettstedet til Sydnes vel – www.sydnes.no",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "forhandsvis": "npm run build && wrangler dev",
+    "sjekk": "npm run sjekk:html && npm run sjekk:lenker && npm run sjekk:epost && npm run sjekk:taksonomi && npm run sjekk:hf-bygget",
+    "sjekk:html": "html-validate \"_site/**/*.html\"",
+    "sjekk:lenker": "node scripts/sjekk-lenker.js",
+    "sjekk:epost": "node scripts/sjekk-epost.js",
+    "sjekk:taksonomi": "node scripts/sjekk-taksonomi.js",
+    "sjekk:hf-bygget": "node scripts/sjekk-hf-bygget.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "html-validate": "^11.29.0",
+    "wrangler": "^4.176.0",
+    "yaml": "^2.9.1"
+  }
+}
