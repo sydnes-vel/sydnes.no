@@ -11,7 +11,7 @@ Les hele filen før du gjør endringer. Hvis noe her er uklart eller i strid med
 - **Hovedadresse:** https://www.sydnes.no (sydnes.no videresendes hit med en Redirect Rule i Cloudflare).
 - **Repo:** `sydnes-vel/sydnes.no` på GitHub (offentlig).
 - **Hosting:** Cloudflare Workers med statiske filer (Workers Static Assets), gratisplan. Workeren heter `sydnes-no` og bygges av Cloudflare fra GitHub. **Redigering:** Sveltia CMS på /admin/.
-- **Plandokument:** «Sydnes vel – nytt nettsted med Sveltia og Cloudflare Pages». Det er fasit for struktur, innholdstyper, kategorier og faser.
+- **Plandokument:** Styret har et internt plandokument som ikke ligger i repoet, fordi det beskriver interne rutiner. Denne filen er fasit. Delene av planen som trengs i en fase (for eksempel startinnhold i fase 5), gis i oppgaven.
 - **Brukere:** frivillige uten teknisk bakgrunn. Alt må være enkelt å forstå og enkelt å overta for nye frivillige.
 
 ## 2. Absolutte regler
@@ -23,9 +23,10 @@ Les hele filen før du gjør endringer. Hvis noe her er uklart eller i strid med
 5. **Ingen betalte tjenester, ingen betalingskort.** Bruk bare gratisplaner hos GitHub og Cloudflare. Foreslå aldri en tjeneste som krever betalingskort.
 6. **Ingen sporing.** Ingen Google Analytics, Facebook-piksel, reklame eller informasjonskapsler for sporing. Tillatt: Cloudflare Web Analytics (uten informasjonskapsler), og innebygde elementer fra Google (Skjemaer, Kalender) bare når en oppgave ber om det.
 7. **Ikke rør infrastruktur.** Du har ikke og skal ikke ha tilgang til DNS, Cloudflare-kontoen, Google Workspace eller Webhuset. Trengs det endringer der, beskriv dem som en sjekkliste i pull requesten.
-8. **Behold gamle adresser.** `/hf-bygget.html` (3D-modellen av HF-bygget) skal fortsatt virke på samme adresse og ikke endres uten at det er bedt om. Nye adresser for gammelt innhold får videresending i `_redirects`.
+8. **Behold gamle adresser.** `/hf-bygget.html` (3D-modellen av HF-bygget) skal vises direkte på nøyaktig denne adressen, uten videresending til `/hf-bygget`, og ikke endres uten at det er bedt om. Nye adresser for gammelt innhold får videresending i `_redirects`.
 9. **Nye avhengigheter krever begrunnelse.** Hver ny npm-pakke skal begrunnes i pull requesten (hvorfor, alternativer, vedlikeholdsstatus). Velg standardplattformen der det går.
 10. **Små pull requests.** Én fase eller én tydelig oppgave per pull request.
+11. **Bruk bare agentens egen tilgangsnøkkel.** Jobb mot GitHub med den fine-grained tilgangsnøkkelen «KI-agent sydnes.no» (gitt som `GH_TOKEN`), aldri med en eiers personlige innlogging i `gh` eller git. Kjør `gh auth status` før du starter. Hvis den viser en annen innlogging enn nøkkelen, stopp og si fra.
 
 ## 3. Teknologi
 
